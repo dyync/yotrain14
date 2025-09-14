@@ -1853,7 +1853,9 @@ def llm_prompt(*params):
 
 
 
-         response = requests.post(VLLM_STATUS_URL, json={}, timeout=600)
+         response = requests.post(VLLM_STATUS_URL, json={
+            "method": "status"
+        }, timeout=600)
 
         if response.status_code != 200:
 
@@ -1871,7 +1873,9 @@ def llm_prompt(*params):
             print(f'[llm_prompt] getting status ... ')
             logging.info(f'[llm_prompt] getting status ... ')
             
-            response = requests.post(VLLM_STATUS_URL, json={}, timeout=600)
+            response = requests.post(VLLM_STATUS_URL, json={
+                "method": "status"
+            }, timeout=600)
 
 
 
